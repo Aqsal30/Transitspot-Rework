@@ -4,14 +4,14 @@ namespace App\Http\Controllers;
 
 use Inertia\Inertia;
 use Illuminate\Http\Request;
-use App\Models\station;
+use App\Models\Station;
 
 class MapController extends Controller{
     
-    public function Index(){
-        $station = station::all();
+    public function index(){
+        $station = Station::all();
         return Inertia::render('map',[
-            'Station'=> $station,
+            'station'=> $station,
         ]);
     }
 }
