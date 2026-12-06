@@ -1,4 +1,3 @@
-import Sidebar from '@/components/sidebar';
 import type {Station} from '@/types/station'
 import { useState } from 'react';
 
@@ -14,25 +13,8 @@ export default function Welcome({station} : data) {
     return (
 
         <main className="min-h-screen w-full">
-            <Drawer
-                isOpen={sidebarOpen}
-                isClose={() => setSidebarOpen(false)}
-            />
             <div className='bg-linear-to-b from-sky-500 to-white'>
-                <div className='h-20 w-full flex items-center justify-between'>
-                    <Link href={'/'} className='flex items-center flex-1 h-15 ml-4'>
-                        <div>
-                            <TrainFront size={25}/>
-                        </div>
-                        <h1 className="text-2xl font-bold md:text-6xl">Transitspot</h1>
-                    </Link>
-                    <div className="flex justify-end items-center flex-1">
-                        <button className='mr-3' onClick={() => setSidebarOpen(true)}>
-                            <MenuIcon size={30} strokeWidth={3}/>
-                        </button>
-                    </div>
-                </div>
-
+                <Drawer/>
                 <div className="px-6 py-15 text-center md:py-32">
                     <p className='text-4xl font-bold'>Discover the stories</p> 
                     <p className='text-4xl font-bold'>behind every station</p>
@@ -47,7 +29,7 @@ export default function Welcome({station} : data) {
                     </a>
                 </div>
             </div>
-            <section className="mx-auto bg-white text-black max-w-6xl px-6 pb-20">
+            <section className="mx-auto bg-white text-black w-full px-6 pb-20">
                 <h2 className="mb-6 text-xl font-semibold">Featured stations</h2>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {station.map((s) => (

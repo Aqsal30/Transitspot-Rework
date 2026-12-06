@@ -19,6 +19,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 Route::get('/map',[MapController:: class, 'index'])->name('map');
 
-Route::get('/artikel', [ArtikelController:: class, 'index'])->name('artikel');
+Route::get('/articles', [ArtikelController:: class, 'index'])->name('artikel');
 
 require __DIR__.'/settings.php';
