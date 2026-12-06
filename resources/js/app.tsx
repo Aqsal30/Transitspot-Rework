@@ -10,18 +10,6 @@ const appName = import.meta.env.VITE_APP_NAME || 'TransitSpot';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
-    layout: (name) => {
-        switch (true) {
-            case name === 'welcome':
-                return null;
-            case name.startsWith('auth/'):
-                return AuthLayout;
-            case name.startsWith('settings/'):
-                return SettingsLayout;
-            default:
-                return AppLayout;
-        }
-    },
     strictMode: true,
     withApp(app) {
         return (

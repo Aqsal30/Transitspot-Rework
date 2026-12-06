@@ -39,7 +39,7 @@ export default function Drawer() {
         <>
             <header className="h-20 w-full flex items-center justify-between">
                 {/* Logo */}
-                <div className='flex-1 py-4 ml-4'>
+                <div className='flex-1 text-firstcolor py-4 ml-4'>
                     <Link className="flex items-center" href={"/"}>
                         <TrainFront className="size-10"/>
                         <h1 className="text-2xl font-bold md:text-4xl">Transitspot</h1>
@@ -70,7 +70,7 @@ export default function Drawer() {
                 </div>
 
                 {/* Mobile menu button */}
-                <div className="flex justify-end items-center flex-1 md:hidden">
+                <div className="flex text-firstcolor justify-end items-center flex-1 md:hidden">
                     <button className='mr-3' onClick={() => setIsOpen(true)}>
                         <MenuIcon size={30} strokeWidth={3}/>
                     </button>
@@ -83,7 +83,7 @@ export default function Drawer() {
             {/* Mobile drawer */}
             {isOpen && (
                 <div
-                    className="fixed inset-0 z-40"
+                    className="fixed inset-0 z-40 md:hidden"
                     onClick={() => setIsOpen(false)}
                 />
             )}
@@ -93,7 +93,7 @@ export default function Drawer() {
                                     h-screen w-full bg-white text-black font-bold
                                     flex flex-col
                                     border-r border-base-300
-                                    transition-transform duration-300
+                                    transition-transform duration-500
                                     ${isOpen ? "translate-x-0" : "-translate-x-full"}
                                     `}>
                                     

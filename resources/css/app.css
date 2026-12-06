@@ -16,6 +16,12 @@
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
+    
+    --color-firstcolor: #38BDF8;
+    --color-secondcolor: #34D399;
+    --color-thirdcolor: #0B1726;
+    --color-fourthcolor: #14263A;
+    --color-fifthcolor: #38BDF8;
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);

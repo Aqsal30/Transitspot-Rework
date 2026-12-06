@@ -13,40 +13,40 @@ export default function Welcome({station} : data) {
     return (
 
         <main className="min-h-screen w-full">
-            <div className='bg-linear-to-b from-sky-500 to-white'>
+            <div className='bg-linear-to-b from-fourthcolor to-fifthcolor'>
                 <Drawer/>
-                <div className="px-6 py-15 text-center md:py-32">
+                <div className="px-6 py-15 text-secondcolor text-center md:py-32">
                     <p className='text-4xl font-bold'>Discover the stories</p> 
                     <p className='text-4xl font-bold'>behind every station</p>
-                    <p className="mx-auto mt-4 max-w-xl font-bold md:text-lg">
+                    <p className="mx-auto mt-4 max-w-xxl font-bold md:text-2xl">
                         Find train stations on the map, with their address and history.
                     </p>
                     <a
                         href="/map"
-                        className="mt-8 inline-block rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white hover:bg-blue-700"
+                        className="mt-8 inline-block rounded-lg bg-thirdcolor px-8 py-3 font-semibold text-secondcolor hover:bg-blue-700"
                     >
                         Open Map
                     </a>
                 </div>
             </div>
-            <section className="mx-auto bg-white text-black w-full px-6 pb-20">
+            <section className="mx-auto bg-fifthcolor text-black w-full px-6 pb-20">
                 <h2 className="mb-6 text-xl font-semibold">Featured stations</h2>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {station.map((s) => (
                         <a
                             key={s.id}
                             href="#"
-                            className="overflow-hidden rounded-xl border hover:shadow-md"
+                            className="overflow-hidden bg-thirdcolor rounded-xl border hover:shadow-md"
                         >
                             <img
                                 src={s.image_url}
                                 alt={s.name}
                                 loading="lazy"
-                                className="aspect-video w-full bg-gray-100 object-cover"
+                                className="aspect-video w-full object-cover"
                             />
                             <div className="p-4">
-                                <h3 className="font-semibold">{s.name}</h3>
-                                <p className="text-sm text-gray-500">{s.address}</p>
+                                <h3 className="text-secondcolor font-semibold">{s.name}</h3>
+                                <p className="text-sm text-secondcolor">{s.address}</p>
                             </div>
                         </a>
                     ))}

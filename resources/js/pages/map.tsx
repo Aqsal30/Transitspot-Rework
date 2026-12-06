@@ -5,7 +5,7 @@ type station = {
 }
 export default function Map({station}:station){
     return(
-        <MapContainer center={[-6.1822261,106.795265]} zoom={13} scrollWheelZoom={false} style={{width:'100vw', height:'100dvh'}}>
+        <MapContainer center={[-6.1822261,106.795265]} zoom={10} scrollWheelZoom={false} style={{width:'100vw', height:'100dvh'}}>
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
