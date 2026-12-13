@@ -6,12 +6,12 @@ use Inertia\Inertia;
 use Illuminate\Http\Request;
 use App\Models\Station;
 
-class StationController extends Controller{
+class WelcomeController extends Controller{
     
     public function index(){
-        $station = Station::all();
+        $Data = Station::all();
         return Inertia::render('welcome',[
-            'station'=> $station,
+            'data'=> $Data,
         ]);
     }
 }

@@ -2,14 +2,13 @@ import type {Station} from '@/types/station'
 import { useState } from 'react';
 
 import { BookOpen, FolderGit2, House, HouseIcon, InfoIcon, LayoutGrid, LeafIcon, MapIcon, MenuIcon, NotepadText, TrainFront } from 'lucide-react';
-import Drawer from '@/components/ui/drawer';
+import Drawer from '@/components/drawer';
 import { Link } from '@inertiajs/react';
 
-type data = {
-    station: Station[];
+type Welcome = {
+    data: Station[];
 }
-export default function Welcome({station} : data) {
-    const [sidebarOpen, setSidebarOpen] = useState(false);
+export default function Welcome({data} : Welcome) {
     return (
 
         <main className="min-h-screen w-full">
@@ -22,7 +21,7 @@ export default function Welcome({station} : data) {
                         Find train stations on the map, with their address and history.
                     </p>
                     <a
-                        href="/map"
+                        href="/explore"
                         className="mt-8 inline-block rounded-lg bg-thirdcolor px-8 py-3 font-semibold text-secondcolor hover:bg-blue-700"
                     >
                         Open Map
@@ -32,7 +31,7 @@ export default function Welcome({station} : data) {
             <section className="mx-auto bg-fifthcolor text-black w-full px-6 pb-20">
                 <h2 className="mb-6 text-xl font-semibold">Featured stations</h2>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {station.map((s) => (
+                    {data.map((s) => (
                         <a
                             key={s.id}
                             href="#"

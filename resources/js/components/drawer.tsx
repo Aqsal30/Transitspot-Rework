@@ -38,7 +38,7 @@ export default function Drawer() {
     return (
         <>
             <header className="h-20 w-full flex items-center justify-between">
-                {/* Logo */}
+
                 <div className='flex-1 text-firstcolor py-4 ml-4'>
                     <Link className="flex items-center" href={"/"}>
                         <TrainFront className="size-10"/>
@@ -46,7 +46,6 @@ export default function Drawer() {
                     </Link>
                 </div>
 
-                {/* Desktop navigation */}
                 <div className="hidden md:flex flex-1 items-center justify-around py-4">
                     {DrawerContent.map((item) => {
                         const active = item.href === "/"
@@ -59,8 +58,8 @@ export default function Drawer() {
                                 key={item.name}
                                 href={item.href}
                                 className={active
-                                    ? "text-white font-extrabold"
-                                    : "py-3 px-2 font-extrabold rounded-full transition duration-200 ease-in hover:bg-white hover:text-black"
+                                    ? "text-firstcolor font-extrabold"
+                                    : "py-3 px-2 text-secondcolor font-extrabold rounded-full transition duration-200 ease-in hover:bg-white hover:text-black"
                                 }
                             >
                                 {item.name}
@@ -69,7 +68,6 @@ export default function Drawer() {
                     })}
                 </div>
 
-                {/* Mobile menu button */}
                 <div className="flex text-firstcolor justify-end items-center flex-1 md:hidden">
                     <button className='mr-3' onClick={() => setIsOpen(true)}>
                         <MenuIcon size={30} strokeWidth={3}/>
@@ -80,16 +78,10 @@ export default function Drawer() {
 
             </header>
 
-            {/* Mobile drawer */}
             {isOpen && (
-                <div
-                    className="fixed inset-0 z-40 md:hidden"
-                    onClick={() => setIsOpen(false)}
-                />
-            )}
-                    {/* Drawer content */}
-                    <div className={`
-                                    fixed left-0 top-0 z-50
+
+                <div className={`
+                    fixed left-0 top-0 z-50
                                     h-screen w-full bg-white text-black font-bold
                                     flex flex-col
                                     border-r border-base-300
@@ -110,7 +102,7 @@ export default function Drawer() {
                         <div className="flex-1 space-y-2 p-4">
                             {DrawerContent.map((item)=>{
                                 const active = url === item.href || url.startsWith(`${item.href}`);
-                            
+                                
                                 return(
                                     <Link key={item.name} href={item.href} onClick={()=>setIsOpen(false)} 
                                           className={`flex items-center rounded-lg 
@@ -137,6 +129,7 @@ export default function Drawer() {
                             </Link>
                         </div>
                     </div>
-                </>
+            )}
+        </>
     );
 }
