@@ -1,18 +1,17 @@
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
-import { useIsMobile } from '@/hooks/use-mobile';
 import {Station} from '@/types'
 import Map from '@/components/map';
 import { useState } from 'react';
+import Header from '@/components/header';
+import SideDrawer from '@/components/sidedrawer';
 type ExploreData = {
     DataStasiun: Station[];
 }
 export default function Explore({DataStasiun}:ExploreData){
-    const isMobile = useIsMobile()
-    const [modalOpen, setmodalOpen] = useState(false)
     console.log(DataStasiun)
-    return(
-      
-      <div className='min-h-screen w-full'>
+    return(      
+      <div className='h-screen w-full flex bg-firstcolor'>
+        <Header/>
+        <SideDrawer/>
         <Map data={DataStasiun}/>
       </div>
 

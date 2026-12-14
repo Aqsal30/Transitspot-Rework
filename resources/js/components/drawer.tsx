@@ -11,7 +11,7 @@ const DrawerContent = [
     },
     {
         name: "Explore Map",
-        href: "/map",
+        href: "/explore",
         icon: MapIcon
     },
     {
