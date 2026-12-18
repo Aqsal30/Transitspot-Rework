@@ -8,10 +8,9 @@ type MapData = {
 
 const Map = ({data}:MapData) =>{
     const [select, setSelect] = useState<Station | null>(null)
-    console.log(data)
     return(
         <>
-        <MapContainer center={[-6.1822261,106.795265]} zoom={11} zoomControl={false} scrollWheelZoom={true} touchZoom={true} style={{width:'100vw', height:'100dvh'}}>
+        <MapContainer center={[-6.1822261,106.795265]} zoom={11} zoomControl={false} scrollWheelZoom={true} pinchZoom={true} style={{width:'100vw', height:'100dvh'}}>
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -29,10 +28,8 @@ const Map = ({data}:MapData) =>{
               })}
                         
         </MapContainer>
-        {select&&
-            <Displayer data={select}
-                        onclose={()=> setSelect(null)}/>
-        }
+        <Displayer data={select} onclose={()=> setSelect(null)}/>
+        
         </>
     )
 }
